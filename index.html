@@ -8,6 +8,7 @@
     :root {
       --azul-rey: #0f2957;
       --azul-medio: #1d4ed8;
+      --celeste: #38bdf8;
       --amarillo: #facc15;
       --rojo-papayon: #dc2626;
       --crema: #fffbeb;
@@ -22,10 +23,8 @@
       background: linear-gradient(180deg, #0f2957 0%, #1d4ed8 45%, #e0f2fe 100%);
       color: var(--texto);
       min-height: 100vh;
-      padding: 16px 14px 40px;
+      padding: 16px 14px 112px;
     }
-
-    body.modo-admin { padding-bottom: 130px; }
 
     .contenedor { width: 100%; max-width: 480px; margin: 0 auto; }
 
@@ -37,28 +36,7 @@
       box-shadow: 0 14px 32px rgba(15, 41, 87, 0.25);
       margin-bottom: 16px;
       text-align: center;
-      animation: aparecer 0.4s ease;
     }
-
-    @keyframes aparecer {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .insignia-roja {
-      display: inline-block;
-      background: var(--rojo-papayon);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.76rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 2px solid var(--amarillo);
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-
-    .titulo-invitacion { font-size: 1.5rem; font-weight: 800; color: var(--azul-rey); margin-bottom: 4px; line-height: 1.2; }
 
     .portada-visual {
       border-radius: 18px;
@@ -68,26 +46,55 @@
       margin: 12px 0 14px;
     }
 
-    .portada-encabezado { padding: 14px 12px 10px; color: #ffffff; }
+    .portada-capa {
+      padding: 14px 12px;
+      color: #ffffff;
+    }
+
+    .portada-img-box {
+      background: #ffffff;
+      padding: 8px;
+      border-top: 2px solid var(--amarillo);
+    }
+
+    .portada-img-box img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .insignia-roja {
+      display: inline-block;
+      background: var(--rojo-papayon);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--amarillo);
+      margin-bottom: 10px;
+    }
 
     h1 {
       font-size: 1.65rem;
       line-height: 1.15;
       color: var(--amarillo);
       margin-bottom: 4px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    .subtitulo { font-size: 0.96rem; font-weight: 700; color: #ffffff; }
+    .titulo-invitacion {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--azul-rey);
+      margin-bottom: 4px;
+    }
 
-    .portada-imagen-wrap { background: #ffffff; padding: 8px; border-top: 2px solid var(--amarillo); }
-
-    .portada-imagen-wrap img {
-      width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
+    .subtitulo {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .pase-caja {
@@ -98,43 +105,65 @@
       margin: 12px 0;
     }
 
-    .pase-etiqueta { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--rojo-papayon); }
-    .pase-invitado { font-size: 1.22rem; font-weight: 800; color: var(--azul-rey); margin-top: 4px; }
-    .pase-cupo { font-size: 0.9rem; font-weight: 700; color: var(--azul-medio); margin-top: 3px; }
+    .pase-etiqueta {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rojo-papayon);
+    }
 
-    .marco-mathew {
+    .pase-invitado {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--azul-rey);
+      margin-top: 2px;
+    }
+
+    .pase-cupo {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--azul-medio);
+      margin-top: 2px;
+    }
+
+    .galeria-box {
       background: #f0f9ff;
       border: 2px solid #bae6fd;
       border-radius: 18px;
-      padding: 14px;
-      margin: 12px 0;
+      padding: 12px;
+      margin: 14px 0;
     }
 
     .foto-mathew {
       width: 100%;
       max-width: 260px;
-      height: 310px;
+      height: 300px;
       object-fit: cover;
       object-position: center top;
-      border-radius: 16px;
-      border: 4px solid var(--amarillo);
-      box-shadow: 0 6px 16px rgba(15, 41, 87, 0.18);
+      border-radius: 14px;
+      border: 3px solid var(--amarillo);
       display: block;
       margin: 0 auto;
     }
 
-    .galeria-box {
-      background: #ffffff;
-      border: 2px solid #bae6fd;
-      border-radius: 18px;
-      padding: 12px;
-      margin: 12px 0;
+    .foto-personajes {
+      max-width: 100%;
+      max-height: 220px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
     }
 
-    .galeria-box img { width: 100%; max-height: 220px; object-fit: contain; display: block; margin: 0 auto; }
-    .personajes-label { font-size: 0.85rem; font-weight: 800; color: var(--azul-rey); margin-top: 8px; text-transform: uppercase; }
-
-    .datos-lista { display: flex; flex-direction: column; gap: 10px; text-align: left; margin: 14px 0; }
+    .datos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin: 14px 0;
+    }
 
     .dato-item {
       background: #f8fafc;
@@ -144,12 +173,27 @@
       padding: 11px 14px;
     }
 
-    .dato-titulo { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
-    .dato-valor { font-size: 1rem; font-weight: 800; color: var(--azul-rey); margin-top: 2px; }
+    .dato-titulo {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
 
-    .cuenta-titulo { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-top: 14px; }
+    .dato-valor {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--azul-rey);
+      margin-top: 2px;
+    }
 
-    .cuenta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; margin-bottom: 14px; }
+    .cuenta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
 
     .tiempo-box {
       background: var(--azul-rey);
@@ -159,7 +203,13 @@
       padding: 10px 6px;
     }
 
-    .tiempo-num { font-size: 1.3rem; font-weight: 800; color: var(--amarillo); display: block; }
+    .tiempo-num {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--amarillo);
+      display: block;
+    }
+
     .tiempo-lbl { font-size: 0.72rem; }
 
     .btn {
@@ -168,7 +218,7 @@
       justify-content: center;
       gap: 6px;
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 14px;
       border: 2px solid var(--azul-rey);
       font-size: 0.95rem;
@@ -176,7 +226,6 @@
       cursor: pointer;
       text-decoration: none;
       margin-top: 8px;
-      touch-action: manipulation;
     }
 
     .btn-primario { background: var(--amarillo); color: var(--azul-rey); }
@@ -184,20 +233,18 @@
     .btn-whatsapp { background: #25D366; color: #ffffff; border-color: #128C7E; }
     .btn-secundario { background: #ffffff; color: var(--azul-rey); }
 
-    .oculto { display: none !important; }
+    .oculto { display: none; }
 
     .barra-inferior {
-      display: none;
       position: fixed;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       background: #ffffff;
       border-top: 2px solid var(--azul-rey);
       padding: 8px 10px;
       z-index: 50;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
     }
-
-    body.modo-admin .barra-inferior { display: block; }
 
     .barra-interna {
       max-width: 480px;
@@ -209,11 +256,11 @@
       justify-content: space-between;
     }
 
-    .barra-interna select {
-      flex: 1;
-      font-size: 0.8rem;
+    .barra-interna select,
+    .barra-interna button {
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 8px 9px;
+      padding: 7px 9px;
       border-radius: 10px;
       border: 1.5px solid var(--azul-rey);
       background: #f8fafc;
@@ -221,16 +268,7 @@
       cursor: pointer;
     }
 
-    .barra-interna button {
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--azul-rey);
-      background: var(--amarillo);
-      color: var(--azul-rey);
-      cursor: pointer;
-    }
+    .barra-interna button.activo { background: var(--amarillo); }
 
     .enlace-preview {
       width: 100%;
@@ -240,26 +278,25 @@
       padding: 5px 8px;
       border-radius: 8px;
       word-break: break-all;
-      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <audio id="audioInvitacion" src="musica.mp3" loop preload="none"></audio>
+  <audio id="audioInvitacion" src="musica.mp3" loop preload="metadata"></audio>
 
   <div class="contenedor">
-    <!-- PORTADA -->
+    <!-- PORTADA INTERACTIVA -->
     <section class="tarjeta" id="seccionPortada">
       <span class="insignia-roja">🚨 ¡MISIÓN ESPECIAL DE CUMPLEAÑOS! 🚨</span>
       <div class="titulo-invitacion">Mathew De León</div>
 
-      <div class="portada-visual">
-        <div class="portada-encabezado">
+      <div class="portada-visual" id="zonaPortada">
+        <div class="portada-capa">
           <h1>¡Estoy cumpliendo 3 añitos!</h1>
           <div class="subtitulo">¡La patrulla está lista para celebrar!</div>
         </div>
-        <div class="portada-imagen-wrap">
-          <img src="portada.jpg" alt="Sheriff Labrador" onerror="this.onerror=null; this.src='personajes.png';" />
+        <div class="portada-img-box">
+          <img id="imgPortada" src="portada.jpg" alt="Sheriff Labrador" onerror="this.src='personajes.png'" />
         </div>
       </div>
 
@@ -269,24 +306,24 @@
         <div class="pase-cupo" id="pasesInvitadoPortada">Una misión llena de alegría y diversión.</div>
       </div>
 
-      <button type="button" class="btn btn-primario" id="btnAbrirInvitacion">🐾 ¡ACEPTAR MISIÓN!</button>
+      <button class="btn btn-primario" onclick="abrirInvitacion()">🐾 ¡ACEPTAR MISIÓN!</button>
     </section>
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
     <main class="tarjeta oculto" id="seccionContenido">
-      <button type="button" class="btn btn-secundario" id="btnVolverPortada">⬅️ Volver a la base</button>
+      <button class="btn btn-secundario" onclick="volverPortada()">⬅️ Volver a la base</button>
 
-      <span class="insignia-roja" style="margin-top:14px;">⭐ ¡MISIÓN DE CUMPLEAÑOS AUTORIZADA! ⭐</span>
+      <span class="insignia-roja" style="margin-top:12px;">⭐ ¡MISIÓN DE CUMPLEAÑOS AUTORIZADA! ⭐</span>
       <div class="titulo-invitacion">Mathew De León – ¡3 añitos de diversión!</div>
-      <div class="pase-etiqueta" style="color: var(--muted); margin-bottom: 6px;">El pequeño jefe de la patrulla</div>
+      <div class="pase-etiqueta" style="color: var(--muted); margin-top: 6px;">El pequeño jefe de la patrulla</div>
 
-      <div class="marco-mathew">
+      <div class="galeria-box">
         <img src="mathew.jpg" alt="Mathew De León" class="foto-mathew" />
       </div>
 
-      <div class="galeria-box">
-        <img src="personajes.png" alt="Sheriff Labrador, Oficial Dobie y Papayón" />
-        <div class="personajes-label">Sheriff Labrador, Oficial Dobie y Papayón</div>
+      <div class="galeria-box" style="background: #ffffff;">
+        <img src="personajes.png" alt="Sheriff Labrador, Oficial Dobie y Papayón" class="foto-personajes" />
+        <div style="font-size: 0.85rem; font-weight: 800; color: var(--azul-rey); margin-top: 8px;">SHERIFF LABRADOR, OFICIAL DOBIE Y PAPAYÓN</div>
       </div>
 
       <div class="datos-lista">
@@ -300,7 +337,7 @@
         </div>
       </div>
 
-      <div class="cuenta-titulo">¡La misión comienza en...!</div>
+      <div class="dato-titulo" style="margin-top: 12px;">¡La misión comienza en...!</div>
       <div class="cuenta-grid">
         <div class="tiempo-box"><span class="tiempo-num" id="dias">0</span><span class="tiempo-lbl">Días</span></div>
         <div class="tiempo-box"><span class="tiempo-num" id="horas">00</span><span class="tiempo-lbl">Horas</span></div>
@@ -308,196 +345,11 @@
         <div class="tiempo-box"><span class="tiempo-num" id="segundos">00</span><span class="tiempo-lbl">Seg</span></div>
       </div>
 
-      <button type="button" class="btn btn-rojo" id="btnMusicaPrincipal">🎵 Activar música de la patrulla</button>
+      <button class="btn btn-rojo" id="btnMusicaPrincipal" onclick="alternarMusica()">🎵 Activar música de la patrulla</button>
 
-      <a class="btn btn-secundario" href="https://maps.app.goo.gl/c8HqAmuRdH34Q3ah8?g_st=ac" target="_blank" rel="noopener">
+      <a class="btn btn-secundario" href="https://goo.gl" target="_blank">
         📍 ¡Encontrar nuestra base!
       </a>
 
-      <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me/50255401753?text=%C2%A1Hola!%20Confirmamos%20nuestra%20asistencia%20al%20cumplea%C3%B1os%20de%20Mathew%20%F0%9F%8E%89" target="_blank" rel="noopener">
-        ✅ Confirmar mi asistencia
-      </a>
-    </main>
-  </div>
-
-  <!-- BARRA ADMIN (Visible solo con ?admin=1) -->
-  <div class="barra-inferior">
-    <div class="barra-interna">
-      <select id="selectorInvitado">
-        <option value="">General (Sin nombre específico)</option>
-        <option value="wilder-lopez">Wilder López y Familia</option>
-        <option value="pablo-lopez">Pablo López y Familia</option>
-        <option value="daniel-de-leon">Daniel De León y Familia</option>
-        <option value="lilian-lopez">Lilian López y Familia</option>
-        <option value="evelio-sanchez">Evelio Sánchez y Familia</option>
-        <option value="hilda-lopez">Hilda López y Familia</option>
-        <option value="carlos-de-leon">Carlos De León y Familia</option>
-        <option value="luis-de-leon">Luis De León y Familia</option>
-        <option value="jackelin-de-leon">Jackelin De León</option>
-        <option value="josue-navarro">Josué Navarro</option>
-        <option value="sarita-castillo">Sarita Castillo</option>
-        <option value="yeni-castillo">Yeni Castillo</option>
-      </select>
-      <button type="button" id="btnCopiarEnlace">📋 Compartir invitación</button>
-      <div class="enlace-preview" id="previewEnlace"></div>
-    </div>
-  </div>
-
-  <script>
-    const invitados = {
-      "wilder-lopez": { nombre: "Wilder López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "pablo-lopez": { nombre: "Pablo López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "daniel-de-leon": { nombre: "Daniel De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "lilian-lopez": { nombre: "Lilian López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "evelio-sanchez": { nombre: "Evelio Sánchez y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "hilda-lopez": { nombre: "Hilda López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "carlos-de-leon": { nombre: "Carlos De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "luis-de-leon": { nombre: "Luis De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
-      "jackelin-de-leon": { nombre: "Jackelin De León", pases: "Pase personal • Una misión llena de alegría y diversión." },
-      "josue-navarro": { nombre: "Josué Navarro", pases: "Pase personal • Una misión llena de alegría y diversión." },
-      "sarita-castillo": { nombre: "Sarita Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." },
-      "yeni-castillo": { nombre: "Yeni Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." }
-    };
-
-    function aplicarInvitado(codigo) {
-      const limpio = (codigo || "").trim();
-      const datos = invitados[limpio];
-      let nombreFinal = "Familia Invitada";
-
-      if (datos) {
-        nombreFinal = datos.nombre;
-        document.getElementById("nombreInvitadoPortada").textContent = datos.nombre;
-        document.getElementById("pasesInvitadoPortada").textContent = datos.pases;
-      } else if (limpio) {
-        nombreFinal = decodeURIComponent(limpio.replace(/-/g, " "));
-        document.getElementById("nombreInvitadoPortada").textContent = nombreFinal;
-        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
-      } else {
-        document.getElementById("nombreInvitadoPortada").textContent = "Familia Invitada";
-        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
-      }
-
-      const mensajeWa = datos
-        ? `¡Hola! Soy ${nombreFinal} y confirmo nuestra asistencia al cumpleaños de Mathew 🎉`
-        : `¡Hola! Confirmamos nuestra asistencia al cumpleaños de Mathew 🎉`;
-      document.getElementById("btnWhatsapp").href = `https://wa.me/50255401753?text=${encodeURIComponent(mensajeWa)}`;
-
-      const urlBase = window.location.origin + window.location.pathname;
-      document.getElementById("previewEnlace").textContent = limpio ? `${urlBase}?i=${limpio}` : `${urlBase}`;
-    }
-
-    const audioEl = document.getElementById("audioInvitacion");
-    let audioCtx = null, intervaloSynth = null, sonando = false, paso = 0;
-    const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 659.25, 523.25];
-
-    function sonarNotaSynth() {
-      try {
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = notas[paso % notas.length];
-        paso++;
-        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 0.28);
-      } catch (e) {}
-    }
-
-    function actualizarBotonMusica() {
-      const btn = document.getElementById("btnMusicaPrincipal");
-      if (btn) btn.textContent = sonando ? "⏸️ Pausar música de la patrulla" : "🎵 Activar música de la patrulla";
-    }
-
-    function alternarMusica() {
-      try {
-        if (!sonando) {
-          const promesa = audioEl.play();
-          if (promesa !== undefined) {
-            promesa.then(() => {
-              sonando = true;
-              actualizarBotonMusica();
-            }).catch(() => {
-              iniciarSintetizador();
-            });
-          } else {
-            iniciarSintetizador();
-          }
-        } else {
-          sonando = false;
-          audioEl.pause();
-          clearInterval(intervaloSynth);
-          actualizarBotonMusica();
-        }
-      } catch (e) {
-        iniciarSintetizador();
-      }
-    }
-
-    function iniciarSintetizador() {
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          sonando = true;
-          sonarNotaSynth();
-          clearInterval(intervaloSynth);
-          intervaloSynth = setInterval(sonarNotaSynth, 340);
-          actualizarBotonMusica();
-        }
-      } catch (e) {}
-    }
-
-    function abrirInvitacion() {
-      document.getElementById("seccionPortada").classList.add("oculto");
-      document.getElementById("seccionContenido").classList.remove("oculto");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (!sonando) alternarMusica();
-    }
-
-    function volverPortada() {
-      document.getElementById("seccionContenido").classList.add("oculto");
-      document.getElementById("seccionPortada").classList.remove("oculto");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    const fechaEvento = new Date(2026, 11, 19, 16, 30, 0).getTime();
-
-    function actualizarCuenta() {
-      const diff = Math.max(0, fechaEvento - Date.now());
-      document.getElementById("dias").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById("horas").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
-      document.getElementById("minutos").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
-      document.getElementById("segundos").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-    }
-
-    document.getElementById("btnAbrirInvitacion").addEventListener("click", abrirInvitacion);
-    document.getElementById("btnVolverPortada").addEventListener("click", volverPortada);
-    document.getElementById("btnMusicaPrincipal").addEventListener("click", alternarMusica);
-
-    document.getElementById("selectorInvitado").addEventListener("change", function() {
-      aplicarInvitado(this.value);
-    });
-
-    document.getElementById("btnCopiarEnlace").addEventListener("click", function() {
-      const texto = document.getElementById("previewEnlace").textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).then(() => alert("¡Enlace listo para compartir!
-" + texto));
-      } else {
-        prompt("Copia este enlace:", texto);
-      }
-    });
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("admin") === "1") document.body.classList.add("modo-admin");
-    const codigoInicial = params.get("i") || "";
-    const selector = document.getElementById("selectorInvitado");
-    if (selector && invitados[codigoInicial]) selector.value = codigoInicial;
-    aplicarInvitado(codigoInicial);
-    actualizarCuenta();
-    setInterval(actualizarCuenta, 1000);
-  </script>
-</body>
-</html>
+      <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me" target="_blank">
+        
