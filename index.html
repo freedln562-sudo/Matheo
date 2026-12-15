@@ -347,9 +347,160 @@
 
       <button class="btn btn-rojo" id="btnMusicaPrincipal" onclick="alternarMusica()">🎵 Activar música de la patrulla</button>
 
-      <a class="btn btn-secundario" href="https://goo.gl" target="_blank">
+            <a class="btn btn-secundario" href="https://goo.gl" target="_blank">
         📍 ¡Encontrar nuestra base!
       </a>
 
       <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me" target="_blank">
-        
+        ✅ Confirmar mi asistencia
+      </a>
+    </main>
+  </div>
+
+  <div class="barra-inferior" id="barraInferior">
+    <div class="barra-interna">
+      <select onchange="aplicarInvitado(this.value)">
+        <option value="">Sin código</option>
+        <option value="wilder-lopez">Wilder López y Familia</option>
+        <option value="pablo-lopez">Pablo López y Familia</option>
+        <option value="daniel-de-leon">Daniel De León y Familia</option>
+        <option value="lilian-lopez">Lilian López y Familia</option>
+        <option value="evelio-sanchez">Evelio Sánchez y Familia</option>
+        <option value="hilda-lopez">Hilda López y Familia</option>
+        <option value="carlos-de-leon">Carlos De León y Familia</option>
+        <option value="luis-de-leon">Luis De León y Familia</option>
+        <option value="jackelin-de-leon">Jackelin De León</option>
+        <option value="josue-navarro">Josué Navarro</option>
+        <option value="sarita-castillo">Sarita Castillo</option>
+        <option value="yeni-castillo">Yeni Castillo</option>
+      </select>
+      <button onclick="copiarEnlace()">📋 Compartir invitación</button>
+      <div class="enlace-preview" id="previewEnlace">Enlace personalizado: ?i=</div>
+    </div>
+  </div>
+
+  <script>
+    const invitados = {
+      "wilder-lopez": { nombre: "Wilder López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "pablo-lopez": { nombre: "Pablo López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "daniel-de-leon": { nombre: "Daniel De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "lilian-lopez": { nombre: "Lilian López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "evelio-sanchez": { nombre: "Evelio Sánchez y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "hilda-lopez": { nombre: "Hilda López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "carlos-de-leon": { nombre: "Carlos De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "luis-de-leon": { nombre: "Luis De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "jackelin-de-leon": { nombre: "Jackelin De León", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "josue-navarro": { nombre: "Josué Navarro", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "sarita-castillo": { nombre: "Sarita Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "yeni-castillo": { nombre: "Yeni Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." }
+    };
+
+    function aplicarInvitado(codigo) {
+      const limpio = (codigo || "").trim();
+      const datos = invitados[limpio];
+      let nombreActual = "Familia Invitada";
+      if (datos) {
+        nombreActual = datos.nombre;
+        document.getElementById("nombreInvitadoPortada").textContent = datos.nombre;
+        document.getElementById("pasesInvitadoPortada").textContent = datos.pases;
+      } else if (limpio) {
+        nombreActual = decodeURIComponent(limpio.replace(/-/g, " "));
+        document.getElementById("nombreInvitadoPortada").textContent = nombreActual;
+        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
+      } else {
+        document.getElementById("nombreInvitadoPortada").textContent = "Familia Invitada";
+        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
+      }
+      const msg = encodeURIComponent("¡Hola! Somos " + nombreActual + " y confirmamos nuestra asistencia al cumpleaños de Mathew 🎉");
+      document.getElementById("btnWhatsapp").href = "https://wa.me" + msg;
+
+      const urlBase = window.location.origin + window.location.pathname;
+      document.getElementById("previewEnlace").textContent = limpio ? urlBase + "?i=" + limpio : "Enlace personalizado: ?i=";
+    }
+
+    function copiarEnlace() {
+      const texto = document.getElementById("previewEnlace").textContent;
+      navigator.clipboard.writeText(texto).then(() => alert("Enlace copiado: " + texto));
+    }
+
+    function abrirInvitacion() {
+      document.getElementById("seccionPortada").classList.add("oculto");
+      document.getElementById("seccionContenido").classList.remove("oculto");
+      if (!sonando) alternarMusica();
+    }
+
+    function volverPortada() {
+      document.getElementById("seccionContenido").classList.add("oculto");
+      document.getElementById("seccionPortada").classList.remove("oculto");
+    }
+
+    const fechaEvento = new Date(2026, 11, 19, 16, 30, 0).getTime();
+
+    function actualizarCuenta() {
+      const diff = Math.max(0, fechaEvento - Date.now());
+      document.getElementById("dias").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("horas").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    const audioEl = document.getElementById("audioInvitacion");
+    let audioCtx = null;
+    let intervaloSynth = null;
+    let sonando = false;
+    let paso = 0;
+    const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 659.25, 523.25];
+
+    function sonarNotaSynth() {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = notas[paso % notas.length];
+      paso++;
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.28);
+    }
+
+    function actualizarBotonMusica() {
+      const btn = document.getElementById("btnMusicaPrincipal");
+      if (btn) {
+        btn.textContent = sonando ? "⏸️ Pausar música de la patrulla" : "🎵 Activar música de la patrulla";
+      }
+    }
+
+    function alternarMusica() {
+      if (!sonando) {
+        audioEl.play().then(() => {
+          sonando = true;
+          actualizarBotonMusica();
+        }).catch(() => {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          sonando = true;
+          sonarNotaSynth();
+          intervaloSynth = setInterval(sonarNotaSynth, 340);
+          actualizarBotonMusica();
+        });
+      } else {
+        sonando = false;
+        audioEl.pause();
+        clearInterval(intervaloSynth);
+        actualizarBotonMusica();
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("i")) {
+      document.getElementById("barraInferior").style.display = "none";
+    }
+    aplicarInvitado(params.get("i") || "");
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
+  </script>
+</body>
+</html>
