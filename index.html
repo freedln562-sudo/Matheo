@@ -8,7 +8,6 @@
     :root {
       --azul-rey: #0f2957;
       --azul-medio: #1d4ed8;
-      --celeste: #38bdf8;
       --amarillo: #facc15;
       --rojo-papayon: #dc2626;
       --crema: #fffbeb;
@@ -46,24 +45,9 @@
       margin: 12px 0 14px;
     }
 
-    .portada-capa {
-      padding: 14px 12px;
-      color: #ffffff;
-    }
-
-    .portada-img-box {
-      background: #ffffff;
-      padding: 8px;
-      border-top: 2px solid var(--amarillo);
-    }
-
-    .portada-img-box img {
-      width: 100%;
-      max-height: 250px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-    }
+    .portada-capa { padding: 14px 12px; color: #ffffff; }
+    .portada-img-box { background: #ffffff; padding: 8px; border-top: 2px solid var(--amarillo); }
+    .portada-img-box img { width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
 
     .insignia-roja {
       display: inline-block;
@@ -77,25 +61,9 @@
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.15;
-      color: var(--amarillo);
-      margin-bottom: 4px;
-    }
-
-    .titulo-invitacion {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--azul-rey);
-      margin-bottom: 4px;
-    }
-
-    .subtitulo {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
+    h1 { font-size: 1.65rem; line-height: 1.15; color: var(--amarillo); margin-bottom: 4px; }
+    .titulo-invitacion { font-size: 1.45rem; font-weight: 800; color: var(--azul-rey); margin-bottom: 4px; }
+    .subtitulo { font-size: 0.98rem; font-weight: 700; color: #ffffff; }
 
     .pase-caja {
       background: var(--crema);
@@ -105,111 +73,22 @@
       margin: 12px 0;
     }
 
-    .pase-etiqueta {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--rojo-papayon);
-    }
+    .pase-etiqueta { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rojo-papayon); }
+    .pase-invitado { font-size: 1.2rem; font-weight: 800; color: var(--azul-rey); margin-top: 2px; }
+    .pase-cupo { font-size: 0.92rem; font-weight: 700; color: var(--azul-medio); margin-top: 2px; }
 
-    .pase-invitado {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--azul-rey);
-      margin-top: 2px;
-    }
+    .galeria-box { background: #f0f9ff; border: 2px solid #bae6fd; border-radius: 18px; padding: 12px; margin: 14px 0; }
+    .foto-mathew { width: 100%; max-width: 260px; height: 300px; object-fit: cover; object-position: center top; border-radius: 14px; border: 3px solid var(--amarillo); display: block; margin: 0 auto; }
+    .foto-personajes { max-width: 100%; max-height: 220px; width: auto; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
 
-    .pase-cupo {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--azul-medio);
-      margin-top: 2px;
-    }
+    .datos-lista { display: flex; flex-direction: column; gap: 10px; text-align: left; margin: 14px 0; }
+    .dato-item { background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid var(--rojo-papayon); border-radius: 14px; padding: 11px 14px; }
+    .dato-titulo { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .dato-valor { font-size: 1rem; font-weight: 800; color: var(--azul-rey); margin-top: 2px; }
 
-    .galeria-box {
-      background: #f0f9ff;
-      border: 2px solid #bae6fd;
-      border-radius: 18px;
-      padding: 12px;
-      margin: 14px 0;
-    }
-
-    .foto-mathew {
-      width: 100%;
-      max-width: 260px;
-      height: 300px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 14px;
-      border: 3px solid var(--amarillo);
-      display: block;
-      margin: 0 auto;
-    }
-
-    .foto-personajes {
-      max-width: 100%;
-      max-height: 220px;
-      width: auto;
-      height: auto;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .datos-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-      margin: 14px 0;
-    }
-
-    .dato-item {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-left: 5px solid var(--rojo-papayon);
-      border-radius: 14px;
-      padding: 11px 14px;
-    }
-
-    .dato-titulo {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .dato-valor {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--azul-rey);
-      margin-top: 2px;
-    }
-
-    .cuenta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-      margin-bottom: 14px;
-    }
-
-    .tiempo-box {
-      background: var(--azul-rey);
-      color: #ffffff;
-      border-bottom: 4px solid var(--rojo-papayon);
-      border-radius: 14px;
-      padding: 10px 6px;
-    }
-
-    .tiempo-num {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--amarillo);
-      display: block;
-    }
-
+    .cuenta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; margin-bottom: 14px; }
+    .tiempo-box { background: var(--azul-rey); color: #ffffff; border-bottom: 4px solid var(--rojo-papayon); border-radius: 14px; padding: 10px 6px; }
+    .tiempo-num { font-size: 1.3rem; font-weight: 800; color: var(--amarillo); display: block; }
     .tiempo-lbl { font-size: 0.72rem; }
 
     .btn {
@@ -232,53 +111,13 @@
     .btn-rojo { background: var(--rojo-papayon); color: #ffffff; }
     .btn-whatsapp { background: #25D366; color: #ffffff; border-color: #128C7E; }
     .btn-secundario { background: #ffffff; color: var(--azul-rey); }
-
     .oculto { display: none; }
 
-    .barra-inferior {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 2px solid var(--azul-rey);
-      padding: 8px 10px;
-      z-index: 50;
-    }
-
-    .barra-interna {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .barra-interna select,
-    .barra-interna button {
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 7px 9px;
-      border-radius: 10px;
-      border: 1.5px solid var(--azul-rey);
-      background: #f8fafc;
-      color: var(--azul-rey);
-      cursor: pointer;
-    }
-
+    .barra-inferior { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 2px solid var(--azul-rey); padding: 8px 10px; z-index: 50; }
+    .barra-interna { max-width: 480px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .barra-interna select, .barra-interna button { font-size: 0.78rem; font-weight: 800; padding: 7px 9px; border-radius: 10px; border: 1.5px solid var(--azul-rey); background: #f8fafc; color: var(--azul-rey); cursor: pointer; }
     .barra-interna button.activo { background: var(--amarillo); }
-
-    .enlace-preview {
-      width: 100%;
-      font-size: 0.74rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 5px 8px;
-      border-radius: 8px;
-      word-break: break-all;
-    }
+    .enlace-preview { width: 100%; font-size: 0.74rem; color: var(--muted); background: #f1f5f9; padding: 5px 8px; border-radius: 8px; word-break: break-all; }
   </style>
 </head>
 <body>
@@ -347,16 +186,17 @@
 
       <button class="btn btn-rojo" id="btnMusicaPrincipal" onclick="alternarMusica()">🎵 Activar música de la patrulla</button>
 
-            <a class="btn btn-secundario" href="https://goo.gl" target="_blank">
+      <a class="btn btn-secundario" id="btnMapa" href="#" target="_blank">
         📍 ¡Encontrar nuestra base!
       </a>
 
-      <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me" target="_blank">
+      <a class="btn btn-whatsapp" id="btnWhatsapp" href="#" target="_blank">
         ✅ Confirmar mi asistencia
       </a>
     </main>
   </div>
 
+  <!-- BARRA INFERIOR -->
   <div class="barra-inferior" id="barraInferior">
     <div class="barra-interna">
       <select onchange="aplicarInvitado(this.value)">
@@ -374,12 +214,17 @@
         <option value="sarita-castillo">Sarita Castillo</option>
         <option value="yeni-castillo">Yeni Castillo</option>
       </select>
-      <button onclick="copiarEnlace()">📋 Compartir invitación</button>
+      <button class="activo" onclick="copiarEnlace()">📋 Compartir invitación</button>
       <div class="enlace-preview" id="previewEnlace">Enlace personalizado: ?i=</div>
     </div>
   </div>
 
   <script>
+    const urlMapsExacta = "https://goo.gl" + "c8HqAmuRdH34Q3ah8?g_st=ac";
+    const telefonoWa = "502" + "55401753";
+
+    document.getElementById("btnMapa").href = urlMapsExacta;
+
     const invitados = {
       "wilder-lopez": { nombre: "Wilder López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
       "pablo-lopez": { nombre: "Pablo López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
@@ -411,8 +256,9 @@
         document.getElementById("nombreInvitadoPortada").textContent = "Familia Invitada";
         document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
       }
-      const msg = encodeURIComponent("¡Hola! Somos " + nombreActual + " y confirmamos nuestra asistencia al cumpleaños de Mathew 🎉");
-      document.getElementById("btnWhatsapp").href = "https://wa.me" + msg;
+
+      const textoWa = encodeURIComponent("¡Hola! Somos " + nombreActual + " y confirmamos nuestra asistencia al cumpleaños de Mathew 🎉");
+      document.getElementById("btnWhatsapp").href = "https://wa.me" + telefonoWa + "?text=" + textoWa;
 
       const urlBase = window.location.origin + window.location.pathname;
       document.getElementById("previewEnlace").textContent = limpio ? urlBase + "?i=" + limpio : "Enlace personalizado: ?i=";
@@ -445,62 +291,20 @@
     }
 
     const audioEl = document.getElementById("audioInvitacion");
-    let audioCtx = null;
-    let intervaloSynth = null;
-    let sonando = false;
-    let paso = 0;
+    let audioCtx = null, intervaloSynth = null, sonando = false, paso = 0;
     const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 659.25, 523.25];
 
     function sonarNotaSynth() {
       if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.type = "triangle";
       osc.frequency.value = notas[paso % notas.length];
       paso++;
       gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.28);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.28);
     }
 
     function actualizarBotonMusica() {
-      const btn = document.getElementById("btnMusicaPrincipal");
-      if (btn) {
-        btn.textContent = sonando ? "⏸️ Pausar música de la patrulla" : "🎵 Activar música de la patrulla";
-      }
-    }
-
-    function alternarMusica() {
-      if (!sonando) {
-        audioEl.play().then(() => {
-          sonando = true;
-          actualizarBotonMusica();
-        }).catch(() => {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          sonando = true;
-          sonarNotaSynth();
-          intervaloSynth = setInterval(sonarNotaSynth, 340);
-          actualizarBotonMusica();
-        });
-      } else {
-        sonando = false;
-        audioEl.pause();
-        clearInterval(intervaloSynth);
-        actualizarBotonMusica();
-      }
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("i")) {
-      document.getElementById("barraInferior").style.display = "none";
-    }
-    aplicarInvitado(params.get("i") || "");
-    actualizarCuenta();
-    setInterval(actualizarCuenta, 1000);
-  </script>
-</body>
-</html>
+      
