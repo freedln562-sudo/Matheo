@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Estoy cumpliendo 3 añitos! — Mathew De León</title>
+  <style>
+    :root {
+      --azul-rey: #0f2957;
+      --azul-medio: #1d4ed8;
+      --amarillo: #facc15;
+      --rojo-papayon: #dc2626;
+      --crema: #fffbeb;
+      --texto: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0f2957 0%, #1d4ed8 45%, #e0f2fe 100%);
+      color: var(--texto);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+    }
+
+    body.modo-admin { padding-bottom: 130px; }
+
+    .contenedor { width: 100%; max-width: 480px; margin: 0 auto; }
+
+    .tarjeta {
+      background: #ffffff;
+      border: 3px solid var(--azul-rey);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 14px 32px rgba(15, 41, 87, 0.25);
+      margin-bottom: 16px;
+      text-align: center;
+      animation: aparecer 0.4s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .insignia-roja {
+      display: inline-block;
+      background: var(--rojo-papayon);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--amarillo);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .titulo-invitacion { font-size: 1.5rem; font-weight: 800; color: var(--azul-rey); margin-bottom: 4px; line-height: 1.2; }
+
+    .portada-visual {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid var(--azul-rey);
+      background: linear-gradient(160deg, #0f2957 0%, #1d4ed8 100%);
+      margin: 12px 0 14px;
+    }
+
+    .portada-encabezado { padding: 14px 12px 10px; color: #ffffff; }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      color: var(--amarillo);
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .subtitulo { font-size: 0.96rem; font-weight: 700; color: #ffffff; }
+
+    .portada-imagen-wrap { background: #ffffff; padding: 8px; border-top: 2px solid var(--amarillo); }
+
+    .portada-imagen-wrap img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pase-caja {
+      background: var(--crema);
+      border: 2px dashed var(--rojo-papayon);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+
+    .pase-etiqueta { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--rojo-papayon); }
+    .pase-invitado { font-size: 1.22rem; font-weight: 800; color: var(--azul-rey); margin-top: 4px; }
+    .pase-cupo { font-size: 0.9rem; font-weight: 700; color: var(--azul-medio); margin-top: 3px; }
+
+    .marco-mathew {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .foto-mathew {
+      width: 100%;
+      max-width: 260px;
+      height: 310px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 16px;
+      border: 4px solid var(--amarillo);
+      box-shadow: 0 6px 16px rgba(15, 41, 87, 0.18);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .galeria-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .galeria-box img { width: 100%; max-height: 220px; object-fit: contain; display: block; margin: 0 auto; }
+    .personajes-label { font-size: 0.85rem; font-weight: 800; color: var(--azul-rey); margin-top: 8px; text-transform: uppercase; }
+
+    .datos-lista { display: flex; flex-direction: column; gap: 10px; text-align: left; margin: 14px 0; }
+
+    .dato-item {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--rojo-papayon);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+
+    .dato-titulo { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .dato-valor { font-size: 1rem; font-weight: 800; color: var(--azul-rey); margin-top: 2px; }
+
+    .cuenta-titulo { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-top: 14px; }
+
+    .cuenta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; margin-bottom: 14px; }
+
+    .tiempo-box {
+      background: var(--azul-rey);
+      color: #ffffff;
+      border-bottom: 4px solid var(--rojo-papayon);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .tiempo-num { font-size: 1.3rem; font-weight: 800; color: var(--amarillo); display: block; }
+    .tiempo-lbl { font-size: 0.72rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--azul-rey);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+      touch-action: manipulation;
+    }
+
+    .btn-primario { background: var(--amarillo); color: var(--azul-rey); }
+    .btn-rojo { background: var(--rojo-papayon); color: #ffffff; }
+    .btn-whatsapp { background: #25D366; color: #ffffff; border-color: #128C7E; }
+    .btn-secundario { background: #ffffff; color: var(--azul-rey); }
+
+    .oculto { display: none !important; }
+
+    .barra-inferior {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #ffffff;
+      border-top: 2px solid var(--azul-rey);
+      padding: 8px 10px;
+      z-index: 50;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+
+    body.modo-admin .barra-inferior { display: block; }
+
+    .barra-interna {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .barra-interna select {
+      flex: 1;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--azul-rey);
+      background: #f8fafc;
+      color: var(--azul-rey);
+      cursor: pointer;
+    }
+
+    .barra-interna button {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--azul-rey);
+      background: var(--amarillo);
+      color: var(--azul-rey);
+      cursor: pointer;
+    }
+
+    .enlace-preview {
+      width: 100%;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 5px 8px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <audio id="audioInvitacion" src="musica.mp3" loop preload="none"></audio>
+
+  <div class="contenedor">
+    <!-- PORTADA -->
+    <section class="tarjeta" id="seccionPortada">
+      <span class="insignia-roja">🚨 ¡MISIÓN ESPECIAL DE CUMPLEAÑOS! 🚨</span>
+      <div class="titulo-invitacion">Mathew De León</div>
+
+      <div class="portada-visual">
+        <div class="portada-encabezado">
+          <h1>¡Estoy cumpliendo 3 añitos!</h1>
+          <div class="subtitulo">¡La patrulla está lista para celebrar!</div>
+        </div>
+        <div class="portada-imagen-wrap">
+          <img src="portada.jpg" alt="Sheriff Labrador" onerror="this.onerror=null; this.src='personajes.png';" />
+        </div>
+      </div>
+
+      <div class="pase-caja">
+        <div class="pase-etiqueta">¡Tu presencia es requerida, agente!</div>
+        <div class="pase-invitado" id="nombreInvitadoPortada">Familia Invitada</div>
+        <div class="pase-cupo" id="pasesInvitadoPortada">Una misión llena de alegría y diversión.</div>
+      </div>
+
+      <button type="button" class="btn btn-primario" id="btnAbrirInvitacion">🐾 ¡ACEPTAR MISIÓN!</button>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="tarjeta oculto" id="seccionContenido">
+      <button type="button" class="btn btn-secundario" id="btnVolverPortada">⬅️ Volver a la base</button>
+
+      <span class="insignia-roja" style="margin-top:14px;">⭐ ¡MISIÓN DE CUMPLEAÑOS AUTORIZADA! ⭐</span>
+      <div class="titulo-invitacion">Mathew De León – ¡3 añitos de diversión!</div>
+      <div class="pase-etiqueta" style="color: var(--muted); margin-bottom: 6px;">El pequeño jefe de la patrulla</div>
+
+      <div class="marco-mathew">
+        <img src="mathew.jpg" alt="Mathew De León" class="foto-mathew" />
+      </div>
+
+      <div class="galeria-box">
+        <img src="personajes.png" alt="Sheriff Labrador, Oficial Dobie y Papayón" />
+        <div class="personajes-label">Sheriff Labrador, Oficial Dobie y Papayón</div>
+      </div>
+
+      <div class="datos-lista">
+        <div class="dato-item">
+          <div class="dato-titulo">Fecha de nuestra misión</div>
+          <div class="dato-valor">Sábado 19 de diciembre de 2026 • 16:30 hrs</div>
+        </div>
+        <div class="dato-item">
+          <div class="dato-titulo">Nuestra base de celebración</div>
+          <div class="dato-valor">Caxaque, San Marcos</div>
+        </div>
+      </div>
+
+      <div class="cuenta-titulo">¡La misión comienza en...!</div>
+      <div class="cuenta-grid">
+        <div class="tiempo-box"><span class="tiempo-num" id="dias">0</span><span class="tiempo-lbl">Días</span></div>
+        <div class="tiempo-box"><span class="tiempo-num" id="horas">00</span><span class="tiempo-lbl">Horas</span></div>
+        <div class="tiempo-box"><span class="tiempo-num" id="minutos">00</span><span class="tiempo-lbl">Min</span></div>
+        <div class="tiempo-box"><span class="tiempo-num" id="segundos">00</span><span class="tiempo-lbl">Seg</span></div>
+      </div>
+
+      <button type="button" class="btn btn-rojo" id="btnMusicaPrincipal">🎵 Activar música de la patrulla</button>
+
+      <a class="btn btn-secundario" href="https://maps.app.goo.gl/c8HqAmuRdH34Q3ah8?g_st=ac" target="_blank" rel="noopener">
+        📍 ¡Encontrar nuestra base!
+      </a>
+
+      <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me/50255401753?text=%C2%A1Hola!%20Confirmamos%20nuestra%20asistencia%20al%20cumplea%C3%B1os%20de%20Mathew%20%F0%9F%8E%89" target="_blank" rel="noopener">
+        ✅ Confirmar mi asistencia
+      </a>
+    </main>
+  </div>
+
+  <!-- BARRA ADMIN (Visible solo con ?admin=1) -->
+  <div class="barra-inferior">
+    <div class="barra-interna">
+      <select id="selectorInvitado">
+        <option value="">General (Sin nombre específico)</option>
+        <option value="wilder-lopez">Wilder López y Familia</option>
+        <option value="pablo-lopez">Pablo López y Familia</option>
+        <option value="daniel-de-leon">Daniel De León y Familia</option>
+        <option value="lilian-lopez">Lilian López y Familia</option>
+        <option value="evelio-sanchez">Evelio Sánchez y Familia</option>
+        <option value="hilda-lopez">Hilda López y Familia</option>
+        <option value="carlos-de-leon">Carlos De León y Familia</option>
+        <option value="luis-de-leon">Luis De León y Familia</option>
+        <option value="jackelin-de-leon">Jackelin De León</option>
+        <option value="josue-navarro">Josué Navarro</option>
+        <option value="sarita-castillo">Sarita Castillo</option>
+        <option value="yeni-castillo">Yeni Castillo</option>
+      </select>
+      <button type="button" id="btnCopiarEnlace">📋 Compartir invitación</button>
+      <div class="enlace-preview" id="previewEnlace"></div>
+    </div>
+  </div>
+
+  <script>
+    const invitados = {
+      "wilder-lopez": { nombre: "Wilder López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "pablo-lopez": { nombre: "Pablo López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "daniel-de-leon": { nombre: "Daniel De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "lilian-lopez": { nombre: "Lilian López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "evelio-sanchez": { nombre: "Evelio Sánchez y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "hilda-lopez": { nombre: "Hilda López y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "carlos-de-leon": { nombre: "Carlos De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "luis-de-leon": { nombre: "Luis De León y Familia", pases: "Pase familiar • Una misión llena de alegría y diversión." },
+      "jackelin-de-leon": { nombre: "Jackelin De León", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "josue-navarro": { nombre: "Josué Navarro", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "sarita-castillo": { nombre: "Sarita Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." },
+      "yeni-castillo": { nombre: "Yeni Castillo", pases: "Pase personal • Una misión llena de alegría y diversión." }
+    };
+
+    function aplicarInvitado(codigo) {
+      const limpio = (codigo || "").trim();
+      const datos = invitados[limpio];
+      let nombreFinal = "Familia Invitada";
+
+      if (datos) {
+        nombreFinal = datos.nombre;
+        document.getElementById("nombreInvitadoPortada").textContent = datos.nombre;
+        document.getElementById("pasesInvitadoPortada").textContent = datos.pases;
+      } else if (limpio) {
+        nombreFinal = decodeURIComponent(limpio.replace(/-/g, " "));
+        document.getElementById("nombreInvitadoPortada").textContent = nombreFinal;
+        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
+      } else {
+        document.getElementById("nombreInvitadoPortada").textContent = "Familia Invitada";
+        document.getElementById("pasesInvitadoPortada").textContent = "Una misión llena de alegría y diversión.";
+      }
+
+      const mensajeWa = datos
+        ? `¡Hola! Soy ${nombreFinal} y confirmo nuestra asistencia al cumpleaños de Mathew 🎉`
+        : `¡Hola! Confirmamos nuestra asistencia al cumpleaños de Mathew 🎉`;
+      document.getElementById("btnWhatsapp").href = `https://wa.me/50255401753?text=${encodeURIComponent(mensajeWa)}`;
+
+      const urlBase = window.location.origin + window.location.pathname;
+      document.getElementById("previewEnlace").textContent = limpio ? `${urlBase}?i=${limpio}` : `${urlBase}`;
+    }
+
+    const audioEl = document.getElementById("audioInvitacion");
+    let audioCtx = null, intervaloSynth = null, sonando = false, paso = 0;
+    const notas = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 659.25, 523.25];
+
+    function sonarNotaSynth() {
+      try {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.value = notas[paso % notas.length];
+        paso++;
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.28);
+      } catch (e) {}
+    }
+
+    function actualizarBotonMusica() {
+      const btn = document.getElementById("btnMusicaPrincipal");
+      if (btn) btn.textContent = sonando ? "⏸️ Pausar música de la patrulla" : "🎵 Activar música de la patrulla";
+    }
+
+    function alternarMusica() {
+      try {
+        if (!sonando) {
+          const promesa = audioEl.play();
+          if (promesa !== undefined) {
+            promesa.then(() => {
+              sonando = true;
+              actualizarBotonMusica();
+            }).catch(() => {
+              iniciarSintetizador();
+            });
+          } else {
+            iniciarSintetizador();
+          }
+        } else {
+          sonando = false;
+          audioEl.pause();
+          clearInterval(intervaloSynth);
+          actualizarBotonMusica();
+        }
+      } catch (e) {
+        iniciarSintetizador();
+      }
+    }
+
+    function iniciarSintetizador() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          sonando = true;
+          sonarNotaSynth();
+          clearInterval(intervaloSynth);
+          intervaloSynth = setInterval(sonarNotaSynth, 340);
+          actualizarBotonMusica();
+        }
+      } catch (e) {}
+    }
+
+    function abrirInvitacion() {
+      document.getElementById("seccionPortada").classList.add("oculto");
+      document.getElementById("seccionContenido").classList.remove("oculto");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!sonando) alternarMusica();
+    }
+
+    function volverPortada() {
+      document.getElementById("seccionContenido").classList.add("oculto");
+      document.getElementById("seccionPortada").classList.remove("oculto");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const fechaEvento = new Date(2026, 11, 19, 16, 30, 0).getTime();
+
+    function actualizarCuenta() {
+      const diff = Math.max(0, fechaEvento - Date.now());
+      document.getElementById("dias").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("horas").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    document.getElementById("btnAbrirInvitacion").addEventListener("click", abrirInvitacion);
+    document.getElementById("btnVolverPortada").addEventListener("click", volverPortada);
+    document.getElementById("btnMusicaPrincipal").addEventListener("click", alternarMusica);
+
+    document.getElementById("selectorInvitado").addEventListener("change", function() {
+      aplicarInvitado(this.value);
+    });
+
+    document.getElementById("btnCopiarEnlace").addEventListener("click", function() {
+      const texto = document.getElementById("previewEnlace").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => alert("¡Enlace listo para compartir!
+" + texto));
+      } else {
+        prompt("Copia este enlace:", texto);
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1") document.body.classList.add("modo-admin");
+    const codigoInicial = params.get("i") || "";
+    const selector = document.getElementById("selectorInvitado");
+    if (selector && invitados[codigoInicial]) selector.value = codigoInicial;
+    aplicarInvitado(codigoInicial);
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
+  </script>
+</body>
+</html>
