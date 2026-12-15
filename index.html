@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Estoy cumpliendo 3 añitos! — Mathew De León</title>
+<style>
+:root{--azul-rey:#0f2957;--azul-medio:#1d4ed8;--amarillo:#facc15;--rojo-papayon:#dc2626;--crema:#fffbeb;--texto:#0f172a;--muted:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#0f2957 0%,#1d4ed8 45%,#e0f2fe 100%);color:var(--texto);min-height:100vh;padding:16px 14px 112px;position:relative;isolation:isolate}
+.contenedor{width:100%;max-width:480px;margin:0 auto}
+.tarjeta{background:#fff;border:3px solid var(--azul-rey);border-radius:24px;padding:20px 16px;box-shadow:0 14px 32px rgba(15,41,87,.25);margin-bottom:16px;text-align:center;transition:box-shadow .25s ease,transform .25s ease}
+.portada-visual{border-radius:18px;overflow:hidden;border:2.5px solid var(--azul-rey);background:linear-gradient(160deg,#0f2957 0%,#1d4ed8 100%);margin:12px 0 14px}
+.portada-capa{padding:14px 12px;color:#fff}.portada-img-box{background:#fff;padding:8px;border-top:2px solid var(--amarillo)}
+.portada-img-box img{width:100%;max-height:250px;object-fit:contain;display:block;margin:0 auto}
+.insignia-roja{display:inline-block;background:var(--rojo-papayon);color:#fff;font-weight:800;font-size:.76rem;padding:5px 12px;border-radius:999px;border:2px solid var(--amarillo);margin-bottom:10px}
+h1{font-size:1.65rem;line-height:1.15;color:var(--amarillo);margin-bottom:4px}
+.titulo-invitacion{font-size:1.45rem;font-weight:800;color:var(--azul-rey);margin-bottom:4px}
+.subtitulo{font-size:.98rem;font-weight:700;color:#fff}
+.pase-caja{background:var(--crema);border:2px dashed var(--rojo-papayon);border-radius:16px;padding:12px 14px;margin:12px 0}
+.pase-etiqueta{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--rojo-papayon)}
+.pase-invitado{font-size:1.2rem;font-weight:800;color:var(--azul-rey);margin-top:2px}
+.pase-cupo{font-size:.92rem;font-weight:700;color:var(--azul-medio);margin-top:2px}
+.galeria-box{background:#f0f9ff;border:2px solid #bae6fd;border-radius:18px;padding:12px;margin:14px 0}
+.foto-mathew{width:100%;max-width:260px;height:300px;object-fit:cover;object-position:center top;border-radius:14px;border:3px solid var(--amarillo);display:block;margin:0 auto}
+.foto-personajes{max-width:100%;max-height:220px;width:auto;height:auto;border-radius:12px;display:block;margin:0 auto}
+.datos-lista{display:flex;flex-direction:column;gap:10px;text-align:left;margin:14px 0}
+.dato-item{background:#f8fafc;border:1.5px solid #cbd5e1;border-left:5px solid var(--rojo-papayon);border-radius:14px;padding:11px 14px;transition:transform .25s ease,box-shadow .25s ease}
+.dato-item:hover{transform:translateX(3px);box-shadow:0 5px 14px rgba(15,41,87,.10)}
+.dato-titulo{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase}
+.dato-valor{font-size:1rem;font-weight:800;color:var(--azul-rey);margin-top:2px}
+.cuenta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.tiempo-box{background:var(--azul-rey);color:#fff;border-bottom:4px solid var(--rojo-papayon);border-radius:14px;padding:10px 6px;transition:transform .2s ease,box-shadow .2s ease}
+.tiempo-box:hover{transform:translateY(-4px);box-shadow:0 8px 16px rgba(15,41,87,.2)}
+.tiempo-num{font-size:1.3rem;font-weight:800;color:var(--amarillo);display:block}
+.tiempo-lbl{font-size:.72rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px 16px;border-radius:14px;border:2px solid var(--azul-rey);font-size:.95rem;font-weight:800;cursor:pointer;text-decoration:none;margin-top:8px;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn-primario{background:var(--amarillo);color:var(--azul-rey);animation:resplandorBoton 3s ease-in-out infinite}
+.btn-rojo{background:var(--rojo-papayon);color:#fff}.btn-whatsapp{background:#25D366;color:#fff;border-color:#128C7E}.btn-secundario{background:#fff;color:var(--azul-rey)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 14px rgba(15,41,87,.18);filter:brightness(1.03)}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn:focus-visible,.barra-interna select:focus-visible,.barra-interna button:focus-visible{outline:3px solid var(--rojo-papayon);outline-offset:3px}
+.oculto{display:none}
+.barra-inferior{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--azul-rey);padding:8px 10px;z-index:50}
+.barra-interna{max-width:480px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.barra-interna select,.barra-interna button{font-size:.78rem;font-weight:800;padding:7px 9px;border-radius:10px;border:1.5px solid var(--azul-rey);background:#f8fafc;color:var(--azul-rey);cursor:pointer}
+.barra-interna button.activo{background:var(--amarillo)}
+.enlace-preview{width:100%;font-size:.74rem;color:var(--muted);background:#f1f5f9;padding:5px 8px;border-radius:8px;word-break:break-all}
+@keyframes entradaSuave{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes reboteTitulo{0%{opacity:0;transform:translateY(-18px) scale(.94)}65%{opacity:1;transform:translateY(5px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes brillo{0%,100%{box-shadow:0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 18px rgba(250,204,21,.55)}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes huellita{0%{opacity:0;transform:translateY(12px) rotate(-18deg)}35%{opacity:.16}100%{opacity:0;transform:translateY(-24px) rotate(12deg)}}
+@keyframes patrullaFlotante{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(.6deg)}}
+@keyframes resplandorBoton{0%,100%{box-shadow:0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 18px rgba(250,204,21,.55)}}
+@keyframes entradaMision{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+body:before{content:"🐾     ✦       🐾       ✧       🐾";position:fixed;z-index:-1;left:0;right:0;bottom:0;height:100vh;overflow:hidden;color:rgba(255,255,255,.24);font-size:25px;letter-spacing:18px;line-height:100px;text-align:center;pointer-events:none;animation:huellita 8s ease-in-out infinite}
+#seccionPortada{animation:entradaSuave .75s ease-out both}
+#seccionPortada .insignia-roja{animation:reboteTitulo .7s .12s ease-out both}
+#seccionPortada .titulo-invitacion{animation:entradaSuave .65s .22s ease-out both}
+#seccionPortada .portada-visual{animation:entradaSuave .75s .32s ease-out both}
+#seccionPortada h1{animation:reboteTitulo .8s .42s ease-out both}
+#seccionPortada .pase-caja{animation:entradaSuave .7s .5s ease-out both}
+#seccionPortada .btn{animation:entradaSuave .7s .62s ease-out both,resplandorBoton 3s 1s ease-in-out infinite}
+.portada-img-box img,.foto-mathew{animation:flotar 5s ease-in-out infinite}
+.foto-mathew{animation-duration:6s}
+.foto-personajes{transition:transform .35s ease,filter .35s ease;animation:patrullaFlotante 5.5s ease-in-out infinite}
+.foto-personajes:hover{transform:scale(1.025);filter:drop-shadow(0 8px 8px rgba(15,41,87,.18))}
+#seccionContenido.mision-entrada{animation:entradaMision .7s ease both}
+.tiempo-num{animation:pulso 2.8s ease-in-out infinite}
+.insignia-roja{animation:brillo 3.5s ease-in-out infinite}
+.revelar-scroll{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.revelar-scroll.visible{opacity:1;transform:translateY(0)}
+@media(max-width:380px){body{padding-left:9px;padding-right:9px}.tarjeta{padding:16px 12px}.cuenta-grid{gap:5px}.tiempo-box{padding:9px 3px}.tiempo-num{font-size:1.15rem}.tiempo-lbl{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.revelar-scroll{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<audio id="audioInvitacion" src="musica.mp3" loop preload="metadata"></audio>
+<div class="contenedor">
+<section class="tarjeta" id="seccionPortada">
+<span class="insignia-roja">🚨 ¡MISIÓN ESPECIAL DE CUMPLEAÑOS! 🚨</span>
+<div class="titulo-invitacion">Mathew De León</div>
+<div class="portada-visual" id="zonaPortada">
+<div class="portada-capa"><h1>¡Estoy cumpliendo 3 añitos!</h1><div class="subtitulo">¡La patrulla está lista para celebrar!</div></div>
+<div class="portada-img-box"><img id="imgPortada" src="portada.jpg" alt="Sheriff Labrador" onerror="this.src='personajes.png'"></div>
+</div>
+<div class="pase-caja"><div class="pase-etiqueta">¡Tu presencia es requerida, agente!</div><div class="pase-invitado" id="nombreInvitadoPortada">Familia Invitada</div><div class="pase-cupo" id="pasesInvitadoPortada">Una misión llena de alegría y diversión.</div></div>
+<button class="btn btn-primario" onclick="abrirInvitacion()">🐾 ¡ACEPTAR MISIÓN!</button>
+</section>
+<main class="tarjeta oculto" id="seccionContenido">
+<button class="btn btn-secundario" onclick="volverPortada()">⬅️ Volver a la base</button>
+<span class="insignia-roja" style="margin-top:12px">⭐ ¡MISIÓN DE CUMPLEAÑOS AUTORIZADA! ⭐</span>
+<div class="titulo-invitacion">Ven a celebrar conmigo este día tan especial y acompáñame en esta gran aventura</div>
+<div class="pase-etiqueta" style="color:var(--muted);margin-top:6px">El pequeño jefe de la patrulla</div>
+<div class="galeria-box"><img src="mathew.jpg" alt="Mathew De León" class="foto-mathew"></div>
+<div class="galeria-box" style="background:#fff"><img src="personajes.png" alt="Sheriff Labrador, Oficial Dobie y Papayón" class="foto-personajes"><div style="font-size:.85rem;font-weight:800;color:var(--azul-rey);margin-top:8px">SHERIFF LABRADOR, OFICIAL DOBIE Y PAPAYÓN</div></div>
+<div class="datos-lista">
+<div class="dato-item"><div class="dato-titulo">Fecha de nuestra misión</div><div class="dato-valor">Sábado 19 de diciembre de 2026 • 16:30 hrs</div></div>
+<div class="dato-item"><div class="dato-titulo">Nuestra base de celebración</div><div class="dato-valor">Caxaque, San Marcos</div></div>
+</div>
+<div class="dato-titulo" style="margin-top:12px">¡La misión comienza en...!</div>
+<div class="cuenta-grid">
+<div class="tiempo-box"><span class="tiempo-num" id="dias">0</span><span class="tiempo-lbl">Días</span></div>
+<div class="tiempo-box"><span class="tiempo-num" id="horas">00</span><span class="tiempo-lbl">Horas</span></div>
+<div class="tiempo-box"><span class="tiempo-num" id="minutos">00</span><span class="tiempo-lbl">Min</span></div>
+<div class="tiempo-box"><span class="tiempo-num" id="segundos">00</span><span class="tiempo-lbl">Seg</span></div>
+</div>
+<button class="btn btn-rojo" id="btnMusicaPrincipal" onclick="alternarMusica()">🎵 Activar música de la patrulla</button>
+<a class="btn btn-secundario" id="btnMapa" href="https://maps.app.goo.gl/c8HqAmuRdH34Q3ah8?g_st=ac" target="_blank" rel="noopener">📍 ¡Encontrar nuestra base!</a>
+<a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me/50255401753?text=%C2%A1Hola!%20Confirmamos%20nuestra%20asistencia%20al%20cumplea%C3%B1os%20de%20Mathew%20%F0%9F%8E%89" target="_blank" rel="noopener">✅ Confirmar mi asistencia</a>
+</main>
+</div>
+<div class="barra-inferior" id="barraInferior"><div class="barra-interna">
+<select onchange="aplicarInvitado(this.value)">
+<option value="">Sin código</option><option value="wilder-lopez">Wilder López y Familia</option><option value="pablo-lopez">Pablo López y Familia</option><option value="daniel-de-leon">Daniel De León y Familia</option><option value="lilian-lopez">Lilian López y Familia</option><option value="evelio-sanchez">Evelio Sánchez y Familia</option><option value="hilda-lopez">Hilda López y Familia</option><option value="carlos-de-leon">Carlos De León y Familia</option><option value="luis-de-leon">Luis De León y Familia</option><option value="jackelin-de-leon">Jackelin De León</option><option value="josue-navarro">Josué Navarro</option><option value="sarita-castillo">Sarita Castillo</option><option value="yeni-castillo">Yeni Castillo</option>
+</select>
+<button class="activo" onclick="copiarEnlace()">📋 Compartir invitación</button><div class="enlace-preview" id="previewEnlace">Enlace personalizado: ?i=</div>
+</div></div>
+<script>
+const urlMapsExacta="https://maps.app.goo.gl/c8HqAmuRdH34Q3ah8?g_st=ac";
+const telefonoWa="50255401753";
+document.getElementById("btnMapa").href=urlMapsExacta;
+const invitados={
+"wilder-lopez":{nombre:"Wilder López y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"pablo-lopez":{nombre:"Pablo López y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"daniel-de-leon":{nombre:"Daniel De León y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"lilian-lopez":{nombre:"Lilian López y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"evelio-sanchez":{nombre:"Evelio Sánchez y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"hilda-lopez":{nombre:"Hilda López y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"carlos-de-leon":{nombre:"Carlos De León y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"luis-de-leon":{nombre:"Luis De León y Familia",pases:"Pase familiar • Una misión llena de alegría y diversión."},
+"jackelin-de-leon":{nombre:"Jackelin De León",pases:"Pase personal • Una misión llena de alegría y diversión."},
+"josue-navarro":{nombre:"Josué Navarro",pases:"Pase personal • Una misión llena de alegría y diversión."},
+"sarita-castillo":{nombre:"Sarita Castillo",pases:"Pase personal • Una misión llena de alegría y diversión."},
+"yeni-castillo":{nombre:"Yeni Castillo",pases:"Pase personal • Una misión llena de alegría y diversión."}
+};
+function aplicarInvitado(codigo){
+const limpio=(codigo||"").trim(),datos=invitados[limpio];let nombreActual="Familia Invitada";
+if(datos){nombreActual=datos.nombre;document.getElementById("nombreInvitadoPortada").textContent=datos.nombre;document.getElementById("pasesInvitadoPortada").textContent=datos.pases}
+else if(limpio){nombreActual=decodeURIComponent(limpio.replace(/-/g," "));document.getElementById("nombreInvitadoPortada").textContent=nombreActual;document.getElementById("pasesInvitadoPortada").textContent="Una misión llena de alegría y diversión."}
+else{document.getElementById("nombreInvitadoPortada").textContent="Familia Invitada";document.getElementById("pasesInvitadoPortada").textContent="Una misión llena de alegría y diversión."}
+const textoWa=encodeURIComponent("¡Hola! Somos "+nombreActual+" y confirmamos nuestra asistencia al cumpleaños de Mathew 🎉");
+document.getElementById("btnWhatsapp").href="https://wa.me/"+telefonoWa+"?text="+textoWa;
+const urlBase=window.location.origin+window.location.pathname;
+document.getElementById("previewEnlace").textContent=limpio?urlBase+"?i="+limpio:"Enlace personalizado: ?i=";
+}
+function copiarEnlace(){const texto=document.getElementById("previewEnlace").textContent;navigator.clipboard.writeText(texto).then(()=>alert("Enlace copiado: "+texto)).catch(()=>prompt("Copia este enlace:",texto))}
+function prepararRevelado(){
+const elementos=document.querySelectorAll("#seccionContenido .galeria-box,#seccionContenido .datos-lista,#seccionContenido .cuenta-grid,#seccionContenido>.dato-titulo");
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){elementos.forEach(el=>el.classList.add("visible"));return}
+elementos.forEach(el=>el.classList.add("revelar-scroll"));
+const observador=new IntersectionObserver((entradas,obs)=>{entradas.forEach(entrada=>{if(entrada.isIntersecting){entrada.target.classList.add("visible");obs.unobserve(entrada.target)}})},{threshold:.12});
+elementos.forEach(el=>observador.observe(el));
+}
+function abrirInvitacion(){
+document.getElementById("seccionPortada").classList.add("oculto");
+const contenido=document.getElementById("seccionContenido");contenido.classList.remove("oculto");contenido.classList.remove("mision-entrada");void contenido.offsetWidth;contenido.classList.add("mision-entrada");prepararRevelado();
+if(!sonando)alternarMusica();
+}
+function volverPortada(){document.getElementById("seccionContenido").classList.add("oculto");document.getElementById("seccionPortada").classList.remove("oculto")}
+const fechaEvento=new Date(2026,11,19,16,30,0).getTime();
+function actualizarCuenta(){const diff=Math.max(0,fechaEvento-Date.now());document.getElementById("dias").textContent=Math.floor(diff/(1000*60*60*24));document.getElementById("horas").textContent=String(Math.floor(diff/(1000*60*60)%24)).padStart(2,"0");document.getElementById("minutos").textContent=String(Math.floor(diff/(1000*60)%60)).padStart(2,"0");document.getElementById("segundos").textContent=String(Math.floor(diff/1000%60)).padStart(2,"0")}
+const audioEl=document.getElementById("audioInvitacion");let audioCtx=null,intervaloSynth=null,sonando=false,paso=0;
+const notas=[523.25,659.25,783.99,659.25,587.33,783.99,659.25,523.25];
+function sonarNotaSynth(){if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="triangle";osc.frequency.value=notas[paso%notas.length];paso++;gain.gain.setValueAtTime(.05,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.26);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.28)}
+function actualizarBotonMusica(){const btn=document.getElementById("btnMusicaPrincipal");if(btn)btn.textContent=sonando?"⏸️ Pausar música de la patrulla":"🎵 Activar música de la patrulla"}
+function alternarMusica(){
+if(!sonando){audioEl.play().then(()=>{sonando=true;actualizarBotonMusica()}).catch(()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();sonando=true;sonarNotaSynth();intervaloSynth=setInterval(sonarNotaSynth,340);actualizarBotonMusica()})}
+else{sonando=false;audioEl.pause();clearInterval(intervaloSynth);actualizarBotonMusica()}
+}
+const params=new URLSearchParams(window.location.search);
+if(params.get("i"))document.getElementById("barraInferior").style.display="none";
+aplicarInvitado(params.get("i")||"");actualizarCuenta();setInterval(actualizarCuenta,1000);
+</script>
+</body>
+</html>
