@@ -245,7 +245,7 @@ body { overflow-x:hidden; }
 <div class="galeria-box"><img src="mathew.jpg" alt="Mathew De León" class="foto-mathew"></div>
 <div class="galeria-box" style="background:#fff"><img src="personajes.png" alt="Sheriff Labrador, Oficial Dobie y Papayón" class="foto-personajes"><div style="font-size:.85rem;font-weight:800;color:var(--azul-rey);margin-top:8px">SHERIFF LABRADOR, OFICIAL DOBIE Y PAPAYÓN</div></div>
 <div class="datos-lista">
-<div class="dato-item"><div class="dato-titulo">Fecha de nuestra misión</div><div class="dato-valor">Sábado 19 de diciembre de 2026 • 16:30 hrs</div></div>
+<div class="dato-item"><div class="dato-titulo">Fecha de nuestra misión</div><div class="dato-valor">Sábado 19 de diciembre de 2026 • 15:30 hrs</div></div>
 <div class="dato-item"><div class="dato-titulo">Nuestra base de celebración</div><div class="dato-valor">Caxaque, San Marcos</div></div>
 </div>
 <div class="dato-titulo" style="margin-top:12px">¡La misión comienza en...!</div>
@@ -308,7 +308,7 @@ const contenido=document.getElementById("seccionContenido");contenido.classList.
 if(!sonando)alternarMusica();
 }
 function volverPortada(){document.getElementById("seccionContenido").classList.add("oculto");document.getElementById("seccionPortada").classList.remove("oculto")}
-const fechaEvento=new Date(2026,11,19,16,30,0).getTime();
+const fechaEvento=new Date(2026,11,19,15,30,0).getTime();
 function actualizarCuenta(){const diff=Math.max(0,fechaEvento-Date.now());document.getElementById("dias").textContent=Math.floor(diff/(1000*60*60*24));document.getElementById("horas").textContent=String(Math.floor(diff/(1000*60*60)%24)).padStart(2,"0");document.getElementById("minutos").textContent=String(Math.floor(diff/(1000*60)%60)).padStart(2,"0");document.getElementById("segundos").textContent=String(Math.floor(diff/1000%60)).padStart(2,"0")}
 const audioEl=document.getElementById("audioInvitacion");let audioCtx=null,intervaloSynth=null,sonando=false,paso=0;
 const notas=[523.25,659.25,783.99,659.25,587.33,783.99,659.25,523.25];
